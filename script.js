@@ -24,6 +24,11 @@ serviceItems.forEach((item) => {
   item.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
 
+    if (item.dataset.pageUrl) {
+      window.location.href = item.dataset.pageUrl;
+      return;
+    }
+
     if (item.dataset.externalUrl) {
       window.open(item.dataset.externalUrl, "_blank", "noopener,noreferrer");
       return;
@@ -44,6 +49,10 @@ serviceItems.forEach((item) => {
   item.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
+      if (item.dataset.pageUrl) {
+        window.location.href = item.dataset.pageUrl;
+        return;
+      }
       if (item.dataset.externalUrl) {
         window.open(item.dataset.externalUrl, "_blank", "noopener,noreferrer");
         return;
